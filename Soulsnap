@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapSoul | Luxe Social Dating</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --insta-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --bg: #000000;
+            --card-bg: #121212;
+            --text: #ffffff;
+            --accent: #ff385c;
+        }
+
+        body, html {
+            margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg); color: var(--text); overflow-x: hidden;
+        }
+
+        /* --- Instagram Style Header --- */
+        .header {
+            position: fixed; top: 0; width: 100%; height: 60px;
+            background: var(--bg); border-bottom: 0.5px solid #262626;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 15px; box-sizing: border-box; z-index: 1000;
+        }
+        .logo { font-size: 24px; font-weight: 800; background: var(--insta-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header-icons i { font-size: 22px; margin-left: 20px; cursor: pointer; }
+
+        /* --- Stories Section --- */
+        .stories-container {
+            margin-top: 70px; display: flex; gap: 15px; padding: 10px 15px;
+            overflow-x: auto; border-bottom: 0.5px solid #262626;
+        }
+        .story { display: flex; flex-direction: column; align-items: center; min-width: 75px; }
+        .story-ring {
+            width: 65px; height: 65px; border-radius: 50%;
+            background: var(--insta-grad); display: flex; align-items: center; justify-content: center; padding: 2px;
+        }
+        .story-img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid black; object-fit: cover; }
+        .story span { font-size: 11px; margin-top: 5px; opacity: 0.8; }
+
+        /* --- Main Feed (Dating Cards) --- */
+        .feed { padding-bottom: 80px; }
+        .post-card { width: 100%; max-width: 500px; margin: 0 auto 20px; border-bottom: 0.5px solid #262626; }
+        
+        .post-header { display: flex; align-items: center; padding: 12px; }
+        .post-avatar { width: 35px; height: 35px; border-radius: 50%; margin-right: 10px; }
+        .post-username { font-size: 14px; font-weight: 700; }
+
+        .post-img-container { position: relative; width: 100%; aspect-ratio: 1/1; }
+        .post-img { width: 100%; height: 100%; object-fit: cover; }
+
+        .post-actions { padding: 12px; display: flex; gap: 18px; font-size: 24px; }
+        .post-actions i:hover { color: var(--accent); transition: 0.3s; }
+
+        .post-details { padding: 0 12px 15px; }
+        .likes-count { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+        .post-caption { font-size: 14px; line-height: 1.4; }
+        .post-caption b { margin-right: 8px; }
+
+        /* --- Bottom Nav --- */
+        .bottom-nav {
+            position: fixed; bottom: 0; width: 100%; height: 60px;
+            background: var(--bg); border-top: 0.5px solid #262626;
+            display: flex; justify-content: space-around; align-items: center; z-index: 1000;
+        }
+        .nav-item { font-size: 24px; color: #fff; cursor: pointer; }
+        .nav-item.active { color: var(--accent); }
+
+        /* --- Simple Swipe Mockup --- */
+        .match-badge {
+            position: absolute; top: 20px; right: 20px;
+            background: var(--accent); padding: 5px 12px; border-radius: 20px;
+            font-size: 12px; font-weight: 800; animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse { 0% {transform: scale(1);} 50% {transform: scale(1.1);} 100% {transform: scale(1);} }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">SnapSoul</div>
+        <div class="header-icons">
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-regular fa-paper-plane" onclick="alert('Messages coming soon!')"></i>
+        </div>
+    </div>
+
+    <div class="stories-container">
+        <div class="story">
+            <div class="story-ring"><img src="https://i.pravatar.cc/150?u=1" class="story-img"></div>
+            <span>Your Soul</span>
+        </div>
+        <div class="story">
+            <div class="story-ring"><img src="https://i.pravatar.cc/150?u=2" class="story-img"></div>
+            <span>Esha</span>
+        </div>
+        <div class="story">
+            <div class="story-ring"><img src="https://i.pravatar.cc/150?u=3" class="story-img"></div>
+            <span>Riya</span>
+        </div>
+        <div class="story">
+            <div class="story-ring"><img src="https://i.pravatar.cc/150?u=4" class="story-img"></div>
+            <span>Aditi</span>
+        </div>
+        <div class="story">
+            <div class="story-ring"><img src="https://i.pravatar.cc/150?u=5" class="story-img"></div>
+            <span>Sneha</span>
+        </div>
+    </div>
+
+    <div class="feed">
+        <div class="post-card">
+            <div class="post-header">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" class="post-avatar">
+                <span class="post-username">esha_luxe • 2.5km away</span>
+            </div>
+            <div class="post-img-container">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500" class="post-img">
+                <div class="match-badge">98% Match</div>
+            </div>
+            <div class="post-actions">
+                <i class="fa-regular fa-heart" onclick="this.classList.toggle('fa-solid'); this.style.color=this.classList.contains('fa-solid')?'#ff385c':'white'"></i>
+                <i class="fa-regular fa-comment"></i>
+                <i class="fa-regular fa-paper-plane"></i>
+            </div>
+            <div class="post-details">
+                <div class="likes-count">Liked by soulsnap_luxe and 1,204 others</div>
+                <div class="post-caption"><b>Esha Sharma, 22</b> Coffee dates and deep conversations. Let's find our vibe. ✨</div>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <div class="post-header">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100" class="post-avatar">
+                <span class="post-username">priya_vibe • 5km away</span>
+            </div>
+            <div class="post-img-container">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500" class="post-img">
+                <div class="match-badge">85% Match</div>
+            </div>
+            <div class="post-actions">
+                <i class="fa-regular fa-heart" onclick="this.classList.toggle('fa-solid'); this.style.color=this.classList.contains('fa-solid')?'#ff385c':'white'"></i>
+                <i class="fa-regular fa-comment"></i>
+                <i class="fa-regular fa-paper-plane"></i>
+            </div>
+            <div class="post-details">
+                <div class="likes-count">Liked by 842 souls</div>
+                <div class="post-caption"><b>Priya, 21</b> Looking for someone to explore the galaxy with. 🌌</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <i class="fa-solid fa-house nav-item active"></i>
+        <i class="fa-solid fa-magnifying-glass nav-item"></i>
+        <i class="fa-solid fa-plus-square nav-item"></i>
+        <i class="fa-solid fa-heart nav-item"></i>
+        <i class="fa-solid fa-circle-user nav-item"></i>
+    </div>
+
+</body>
+</html>
